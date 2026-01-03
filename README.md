@@ -1,28 +1,59 @@
-📌 Deskripsi Proyek
+Implementasi algoritma 0/1 Knapsack pada studi kasus transaksi pulsa dilakukan menggunakan pendekatan Dynamic Programming (DP). Setiap transaksi direpresentasikan sebagai sebuah item dengan bobot (weight) berupa nominal pulsa (dalam ribuan rupiah) dan nilai (value) berupa jumlah transaksi. Kapasitas knapsack ditetapkan sebesar M = 100, yang merepresentasikan batas modal maksimum.
 
-Proyek ini merupakan implementasi algoritma 0/1 Knapsack menggunakan Dynamic Programming (DP) untuk menentukan kombinasi paket bantuan bencana yang memberikan nilai manfaat maksimum tanpa melebihi kapasitas angkut kendaraan. Setiap paket bantuan hanya dapat dipilih satu kali atau tidak dipilih sama sekali, sehingga permasalahan ini dimodelkan sebagai 0/1 Knapsack Problem.
-🎯 Tujuan
-Tujuan dari implementasi ini adalah:
-1. Menentukan nilai manfaat maksimum dari kombinasi paket bantuan.
-2. Menentukan daftar item bantuan yang terpilih.
-3. Memastikan total berat tidak melebihi kapasitas knapsack.
-4. Menunjukkan proses penyelesaian menggunakan Dynamic Programming.
+Proses implementasi diawali dengan inisialisasi tabel DP berukuran 
+(
+𝑛
++
+1
+)
+×
+(
+𝑀
++
+1
+)
+(n+1)×(M+1), di mana 
+𝑛
+n adalah jumlah item. Elemen 
+𝑑
+𝑝
+[
+𝑖
+]
+[
+𝑤
+]
+dp[i][w] menyatakan nilai maksimum yang dapat diperoleh dengan mempertimbangkan i item pertama pada kapasitas w. Tabel ini diisi secara iteratif dengan membandingkan dua kemungkinan pada setiap item, yaitu tidak mengambil item atau mengambil item jika bobotnya tidak melebihi kapasitas yang tersedia. Nilai maksimum dari kedua kemungkinan tersebut disimpan pada tabel DP.
 
-📥 Data Masukan
-Jumlah item: 10 paket bantuan bencana
-Kapasitas knapsack: 15 kg
-Setiap item memiliki:
-Bobot (kg)
-Nilai manfaat
+Setelah tabel DP terisi penuh, nilai optimal diperoleh pada sel 
+𝑑
+𝑝
+[
+𝑛
+]
+[
+𝑀
+]
+dp[n][M]. Untuk mengetahui item mana saja yang terpilih, dilakukan proses backtracking dari sel tersebut dengan menelusuri perbedaan nilai antara 
+𝑑
+𝑝
+[
+𝑖
+]
+[
+𝑤
+]
+dp[i][w] dan 
+𝑑
+𝑝
+[
+𝑖
+−
+1
+]
+[
+𝑤
+]
+dp[i−1][w]. Jika terdapat perbedaan, maka item ke-i dinyatakan terpilih dan kapasitas dikurangi sebesar bobot item tersebut. Proses ini dilanjutkan hingga seluruh item dievaluasi.
 
-⚙️ Metode yang Digunakan
-Metode yang digunakan adalah Dynamic Programming (DP) dengan pendekatan bottom-up.
-Solusi dibangun menggunakan tabel dua dimensi dp[i][w],dimana:
-i menunjukkan jumlah item yang dipertimbangkan
-w menunjukkan kapasitas berat
-Nilai optimal diperoleh pada sel dp[n][w]
-
-Program menghasilkan:
-Nilai maksimum yang dapat diperoleh.
-Daftar item terpilih beserta bobot dan nilainya.
-Total berat item terpilih.
+Berdasarkan hasil implementasi, diperoleh nilai maksimum total transaksi sebesar 80 dengan total nominal 90, yang tidak melampaui kapasitas knapsack. Item terpilih adalah item 1, 3, 4, 6, 8, dan 9. Hasil ini menunjukkan bahwa algoritma Dynamic Programming mampu menentukan kombinasi transaksi pulsa yang paling optimal secara efisien dibandingkan pendekatan brute force, terutama ketika jumlah item semakin besar.
